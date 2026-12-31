@@ -24,6 +24,11 @@ const resultPayload = Object.fromEntries(
   />
 
   <section class="max-w-2xl mx-auto px-6 py-12" data-quiz>
+    <!-- Owner-approved positioning (#3). Kept outside the intro so it also shows on shared result links. -->
+    <p data-reflection-note class="mb-8 border-l-2 border-rust pl-4 font-body text-lg text-surveillance/80 dark:text-cream/80">
+      This is a literary reflection, not a psychological assessment.
+    </p>
+
     <!-- Intro -->
     <div data-quiz-intro>
       <p class="prose-faust text-lg text-surveillance/80 dark:text-cream/80">
@@ -31,14 +36,14 @@ const resultPayload = Object.fromEntries(
         compliment. Each question forces a choice — the design principle of this whole project is
         <em>no hedging</em>. Answer for who you actually are on a Tuesday, not who you’d like to be.
       </p>
-      <button type="button" data-quiz-start class="mt-8 px-8 py-4 bg-surveillance text-cream dark:bg-rust font-mono uppercase tracking-widest hover:bg-rust dark:hover:bg-surveillance transition-colors">
+      <button type="button" data-quiz-start class="mt-8 px-8 py-4 bg-surveillance text-cream dark:bg-[#a7422f] font-mono uppercase tracking-widest hover:bg-[#a7422f] dark:hover:bg-surveillance transition-colors">
         Begin
       </button>
     </div>
 
     <!-- Quiz -->
     <div data-quiz-body class="hidden">
-      <div class="flex items-center justify-between mb-6 font-mono text-xs uppercase tracking-widest text-surveillance/50 dark:text-cream/50">
+      <div class="flex items-center justify-between mb-6 font-mono text-xs uppercase tracking-widest text-surveillance/70 dark:text-cream/70">
         <span data-quiz-counter>Question 1 / {questions.length}</span>
         <div class="flex-1 mx-4 h-1 bg-surveillance/10 dark:bg-cream/10">
           <div data-quiz-progress class="h-full bg-rust transition-all duration-300" style="width:0%"></div>
@@ -59,45 +64,45 @@ const resultPayload = Object.fromEntries(
                 data-weights={JSON.stringify(opt.weights)}
                 class="w-full text-left surface p-5 hover:border-rust hover:bg-rust/5 transition-colors font-body text-lg flex gap-3 items-start"
               >
-                <span class="font-mono text-xs text-rust mt-1.5">{String.fromCharCode(65 + oi)}</span>
+                <span class="font-mono text-xs text-[#a7422f] dark:text-[#ea917b] mt-1.5">{String.fromCharCode(65 + oi)}</span>
                 <span>{opt.text}</span>
               </button>
             ))}
           </fieldset>
         ))
       }
-      <button type="button" data-quiz-back class="mt-8 font-mono text-xs uppercase tracking-widest text-surveillance/50 dark:text-cream/50 hover:text-rust hidden items-center gap-1">
-        <span class="material-symbols-outlined text-sm">arrow_back</span> Back
+      <button type="button" data-quiz-back class="mt-8 font-mono text-xs uppercase tracking-widest text-surveillance/70 dark:text-cream/70 hover:text-[#a7422f] dark:hover:text-[#ea917b] hidden items-center gap-1">
+        <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span> Back
       </button>
     </div>
 
     <!-- Result -->
     <div data-quiz-result class="hidden">
-      <p class="font-mono text-xs uppercase tracking-widest text-rust mb-2">Diagnosis</p>
+      <p class="font-mono text-xs uppercase tracking-widest text-[#a7422f] dark:text-[#ea917b] mb-2">Diagnosis</p>
       <div class="flex items-center gap-4 mb-6">
-        <span data-result-icon class="material-symbols-outlined text-5xl text-rust"></span>
+        <span data-result-icon class="material-symbols-outlined text-5xl text-[#a7422f] dark:text-[#ea917b]" aria-hidden="true"></span>
         <h2 tabindex="-1" data-result-title class="font-display font-extrabold text-4xl md:text-5xl"></h2>
       </div>
       <div class="surface p-6 mb-4">
-        <span class="font-mono text-[10px] uppercase tracking-widest text-surveillance/50 dark:text-cream/50 block mb-2">Core logic</span>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-surveillance/70 dark:text-cream/70 block mb-2">Core logic</span>
         <p data-result-logic class="font-display font-bold text-xl leading-snug"></p>
       </div>
       <div class="bg-surveillance text-cream p-6 mb-8 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-1 h-full bg-rust"></div>
-        <span class="font-mono text-[10px] uppercase tracking-widest text-rust block mb-2">The medicine you won’t take</span>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-[#ea917b] block mb-2">The medicine you won’t take</span>
         <p data-result-medicine class="font-display font-bold text-xl leading-snug"></p>
       </div>
 
-      <p data-result-secondary class="font-body text-surveillance/60 dark:text-cream/60 mb-8"></p>
+      <p data-result-secondary class="font-body text-surveillance/70 dark:text-cream/70 mb-8"></p>
 
       <div class="flex flex-wrap gap-4">
-        <a data-result-link class="px-6 py-3 bg-surveillance text-cream dark:bg-rust font-mono uppercase tracking-widest text-sm hover:bg-rust dark:hover:bg-surveillance transition-colors" href="#">
+        <a data-result-link class="px-6 py-3 bg-surveillance text-cream dark:bg-[#a7422f] font-mono uppercase tracking-widest text-sm hover:bg-[#a7422f] dark:hover:bg-surveillance transition-colors" href="#">
           Read the full diagnosis
         </a>
-        <button type="button" data-result-share class="px-6 py-3 border border-surveillance/30 dark:border-cream/30 font-mono uppercase tracking-widest text-sm hover:border-rust hover:text-rust transition-colors flex items-center gap-2">
-          <span class="material-symbols-outlined text-sm">share</span> <span data-share-label>Share result</span>
+        <button type="button" data-result-share class="px-6 py-3 border border-surveillance/30 dark:border-cream/30 font-mono uppercase tracking-widest text-sm hover:border-rust hover:text-[#a7422f] dark:hover:text-[#ea917b] transition-colors flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">share</span> <span data-share-label>Share result</span>
         </button>
-        <button type="button" data-quiz-restart class="px-6 py-3 font-mono uppercase tracking-widest text-sm text-surveillance/50 dark:text-cream/50 hover:text-rust transition-colors">
+        <button type="button" data-quiz-restart class="px-6 py-3 font-mono uppercase tracking-widest text-sm text-surveillance/70 dark:text-cream/70 hover:text-[#a7422f] dark:hover:text-[#ea917b] transition-colors">
           Retake
         </button>
       </div>

@@ -14,15 +14,15 @@ const target = external ? href : url(href)
 ---
 <a
   href={target}
-  class="group surface p-8 hover:bg-surveillance hover:text-cream dark:hover:bg-rust transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden"
+  class="group surface p-8 hover:bg-surveillance hover:text-cream dark:hover:bg-[#a7422f] transition-all duration-300 h-full flex flex-col justify-between relative overflow-hidden"
 >
   <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20">
     <span class="material-symbols-outlined text-6xl" aria-hidden="true">{icon}</span>
   </div>
   <div>
-    <span class="font-mono text-[#a7422f] dark:text-[#ea917b] text-sm mb-2 block group-hover:text-cream group-focus-visible:text-soft-green">{num}</span>
+    <span class="font-mono text-[#a7422f] dark:text-[#ea917b] text-sm mb-2 block group-hover:text-cream">{num}</span>
     <h2 class="font-display font-bold text-2xl mb-3">{title}</h2>
-    <p class="font-body text-lg opacity-70">{desc}</p>
+    <p class="font-body text-lg opacity-80 group-hover:opacity-100">{desc}</p>
   </div>
   <div
     class="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-widest opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity"

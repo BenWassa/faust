@@ -32,7 +32,7 @@ const maxRatio = Math.max(...rows.map((r) => r.value))
   <section class="max-w-4xl mx-auto px-6 py-16">
     <div class="flex items-baseline justify-between mb-8">
       <h2 class="font-display font-bold text-2xl md:text-3xl">Metropolitan median multiples, compared</h2>
-      <span class="font-mono text-[10px] uppercase tracking-widest text-surveillance/40 dark:text-cream/40">Fig 02.1</span>
+      <span class="font-mono text-[10px] uppercase tracking-widest text-surveillance/70 dark:text-cream/70">Fig 02.1</span>
     </div>
     <div class="surface p-6 md:p-10">
       <div class="space-y-6">
@@ -41,7 +41,7 @@ const maxRatio = Math.max(...rows.map((r) => r.value))
             <div>
               <div class="flex justify-between font-mono text-xs uppercase tracking-widest mb-1">
                 <span>{r.name}</span>
-                <span class="text-rust font-bold">{r.value.toFixed(1)}x</span>
+                <span class="text-[#a7422f] dark:text-[#ea917b] font-bold">{r.value.toFixed(1)}x</span>
               </div>
               <div class="h-6 bg-surveillance/5 dark:bg-cream/5 relative">
                 <div class="h-full bg-rust" style={`width:${ratioBarPercent(r.value, maxRatio)}%`}></div>
@@ -55,12 +55,12 @@ const maxRatio = Math.max(...rows.map((r) => r.value))
           ))
         }
       </div>
-      <p class="font-mono text-[10px] uppercase tracking-widest text-soft-green mt-6">
+      <p class="font-mono text-[10px] uppercase tracking-widest text-[#4f6b58] dark:text-soft-green mt-6">
         Dashed mark: Demographia “affordable” cutoff (≤ 3.0x), not an observed market
       </p>
     </div>
-    <p class="font-mono text-xs text-surveillance/60 dark:text-cream/60 mt-3">
-      Source: Wendell Cox, <a class="text-rust underline" href="https://www.chapman.edu/communication/_files/Demographia-International-Housing-Affordability-2025-Edition.pdf" target="_blank" rel="noopener noreferrer">Demographia 2025</a>,
+    <p class="font-mono text-xs text-surveillance/70 dark:text-cream/70 mt-3">
+      Source: Wendell Cox, <a class="text-[#a7422f] dark:text-[#ea917b] underline" href="https://www.chapman.edu/communication/_files/Demographia-International-Housing-Affordability-2025-Edition.pdf" target="_blank" rel="noopener noreferrer">Demographia 2025</a>,
       Tables 3–4 (printed pp. 22–25); figures measure 2024 Q3. Median multiples divide median
       home price by gross median household income within each metropolitan market. The source
       publishes rounded multiples, not the underlying monetary pairs. Separate burden estimates

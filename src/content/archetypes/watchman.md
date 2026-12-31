@@ -283,7 +283,7 @@ First: you're not broken. This strategy made sense. It may have even saved you. 
 
 ### Cross-Reference
 
-- **The Cities**: See how Toronto's 10.4 price-to-income ratio structurally produces defensive ambition
+- **The Cities**: See how Toronto's 8.4 price-to-income ratio structurally produces defensive ambition
 - **The System**: Understand why "rational maladaptation" is economically correct but psychologically destructive  
 - **The Exits**: Explore alternative frameworks (voluntary simplicity, time wealth, identity diversification)
 
