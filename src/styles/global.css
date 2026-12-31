@@ -149,7 +149,10 @@
     @apply bg-cream/10;
   }
   .prose-faust a {
-    @apply text-rust underline underline-offset-2 hover:text-surveillance;
+    @apply text-[#a7422f] underline underline-offset-2 hover:text-surveillance;
+  }
+  html.dark .prose-faust a {
+    @apply text-[#ea917b];
   }
   html.dark .prose-faust a:hover {
     @apply text-cream;

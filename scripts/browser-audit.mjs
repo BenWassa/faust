@@ -86,7 +86,7 @@ for (const [stage, site] of [['before', baseline], ['after', candidate]]) {
         if (stage === 'after' && width === 390) {
           const axe = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
           for (const v of axe.violations) {
-            violations.push({ route: route || 'home', theme, id: v.id, impact: v.impact, description: v.help, nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })).slice(0, 12) })
+            violations.push({ route: route || 'home', theme, id: v.id, impact: v.impact, description: v.help, nodeCount: v.nodes.length, nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })).slice(0, 12) })
           }
         }
         await page.close()
@@ -127,6 +127,20 @@ await page.locator('[data-feed-trap]').first().click()
 check('Machines feed click transfers focus to disclosure', await page.evaluate(() => document.activeElement?.hasAttribute('data-trap-toggle')))
 await page.close()
 
+page = await openPage(context, candidate, 'cities/')
+const selectedTab = page.locator('[data-city-explorer] [role="tab"][aria-selected="true"]')
+const cityName = page.locator('[data-city-title]')
+const firstCity = await cityName.textContent()
+await selectedTab.focus()
+await page.keyboard.press('ArrowDown')
+check('City tabs: arrow key moves focus, selection and data', await selectedTab.evaluate((el) => document.activeElement === el) && await cityName.textContent() !== firstCity)
+check('City tabs: panel is named by the selected tab', await page.locator('#city-panel').getAttribute('aria-labelledby') === await selectedTab.getAttribute('id'))
+await page.keyboard.press('Home')
+check('City tabs: Home returns to the first city', await cityName.textContent() === firstCity)
+await page.keyboard.press('Tab')
+check('City tabs: Tab leaves the list for the panel', await page.evaluate(() => document.activeElement?.id === 'city-panel'))
+await page.close()
+
 page = await openPage(context, candidate, 'diagnostic/')
 try {
   await page.locator('[data-quiz-start]').focus()
@@ -144,6 +158,50 @@ try {
 }
 await page.close()
 await context.close()
+
+// Axe above sees each page as it loads. Scan the states behind a click too.
+const scanState = async (page, route, theme) => {
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
+  for (const v of axe.violations) {
+    violations.push({ route, theme, id: v.id, impact: v.impact, description: v.help, nodeCount: v.nodes.length, nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })).slice(0, 12) })
+  }
+}
+// Axe skips text whose colour equals its background, so check the dark panels directly.
+const hiddenPanelText = []
+for (const theme of ['light', 'dark']) {
+  const states = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: theme, reducedMotion: 'reduce' })
+  await states.addInitScript((mode) => { try { localStorage.setItem('faust-theme', mode) } catch {} }, theme)
+  let p = await openPage(states, candidate, 'diagnostic/')
+  await p.locator('[data-quiz-start]').click()
+  await scanState(p, 'diagnostic/ (question)', theme)
+  for (let i = 0; i < 10; i++) {
+    const option = p.locator(`[data-question="${i}"] [data-option]`).first()
+    await option.waitFor({ state: 'visible', timeout: 3500 })
+    await option.click()
+  }
+  await p.locator('[data-quiz-result]').waitFor({ state: 'visible', timeout: 3500 })
+  await p.mouse.move(0, 0)
+  await scanState(p, 'diagnostic/ (result)', theme)
+  check(`Reflection note visible with the result: ${theme}`, await p.locator('[data-reflection-note]').isVisible())
+  await p.close()
+  p = await openPage(states, candidate, 'machines/')
+  await p.locator('[data-trap-toggle]').first().click()
+  await p.mouse.move(0, 0)
+  await scanState(p, 'machines/ (trap open)', theme)
+  await p.close()
+  for (const [stage, site] of [['before', baseline], ['after', candidate]]) {
+    for (const route of ['system/', 'machines/', 'practice/']) {
+      p = await openPage(states, site, route)
+      const same = await p.evaluate(() => [...document.querySelectorAll('.bg-surveillance li')]
+        .filter((el) => !el.closest('footer'))
+        .filter((el) => getComputedStyle(el).color.match(/\d+/g).slice(0, 3).join() === getComputedStyle(el.closest('.bg-surveillance')).backgroundColor.match(/\d+/g).slice(0, 3).join()).length)
+      if (same) hiddenPanelText.push({ stage, route, theme, items: same })
+      await p.close()
+    }
+  }
+  await states.close()
+}
+check('No list text matches its dark panel colour', !hiddenPanelText.some((x) => x.stage === 'after'), JSON.stringify(hiddenPanelText))
 
 // Text resize is an additional proxy, not a substitute for manual browser zoom testing.
 const resize = await browser.newContext({ viewport: { width: 390, height: 844 } })
@@ -194,7 +252,8 @@ const md = [
   '',
   `Viewports: ${widths.join(', ')}px; 14 routes; light/dark; reduced motion. Screenshots in \`screenshots/before\` and \`screenshots/after\`.`,
   `Measured states: ${records.length}. Remaining horizontal overflow states: ${overflow.length}; regressions: ${newOverflow.length}.`,
-  `Sampled axe violations: ${violations.length} across 14 routes and 2 themes (may repeat across pages).`,
+  `Sampled axe violations: ${violations.length} across 14 routes and 2 themes, plus quiz question, quiz result and open-trap states (may repeat across pages).`,
+  ...violations.map((v) => `- ${v.route}, ${v.theme}: ${v.id}, ${v.nodeCount} element(s); e.g. ${v.nodes.slice(0, 3).map((n) => `${n.target.join(' ')} (${n.summary?.match(/contrast of ([\d.]+)/)?.[1] ?? 'see JSON'})`).join('; ')}`),
   '',
   '## Keyboard smoke',
   ...smoke.map((x) => `- ${x.pass ? 'PASS' : 'FAIL'} — ${x.name}${x.details ? ': ' + x.details : ''}`),

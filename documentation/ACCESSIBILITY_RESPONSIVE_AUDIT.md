@@ -2,6 +2,16 @@
 
 **Scope:** All seven chapters, home, Diagnostic, and five archetype articles; shared navigation, components, global styling, and the Machines disclosure interface. Source audit based on main at the start of work on 2026-10-24. Diagnostic quiz and Cities feature files are read-only in this PR by ownership agreement.
 
+## Update, 2026-12-31 (final v3.1 fixes)
+
+The contrast, city-tab and heading findings below are historical. They are addressed in the pull request that adds this section.
+
+- **Contrast:** 27 axe reports before. The first run after the fixes left 2, both the faint "FIRE" and "躺平" watermarks on The Exits, which are decoration and are now drawn in CSS. See the pull request for the final-head count.
+- **Missed by axe:** in light mode, seven list items in the dark panels on The System (4) and The Practice (3) had the same colour as their background, so they could not be read. Axe skips that case. The browser run now checks for it.
+- **City tabs:** `tabpanel` named by the selected tab, one tab stop, arrow, Home and End keys. Covered by `tests/city-tabs.test.ts` and the browser run.
+- **Headings:** one-level jumps fixed on Casualties, Exits, Cities and Machines. The labels in the Diagnostic panel component and the footer still use `h4` and `h5`.
+- **Still manual:** screen readers, real browser zoom, forced colours and a physical phone.
+
 ## Verification tiers (do not conflate)
 
 1. **Completed static/source review:** markup, event handlers, existing motion styles, asset inventory and computed token contrast. Fixes committed to this branch.

@@ -78,18 +78,18 @@ const scripts = [
       {
         scripts.map((s) => (
           <div class="surface p-6">
-            <span class="font-mono text-[10px] uppercase tracking-widest text-rust block mb-3">{s.situation}</span>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-[#a7422f] dark:text-[#ea917b] block mb-3">{s.situation}</span>
             <div class="grid md:grid-cols-2 gap-4">
               <div class="border-l-2 border-surveillance/20 dark:border-cream/20 pl-4">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-surveillance/40 dark:text-cream/40 block mb-1">Don’t</span>
-                <p class="font-body italic text-surveillance/60 dark:text-cream/60">{s.dont}</p>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-surveillance/70 dark:text-cream/70 block mb-1">Don’t</span>
+                <p class="font-body italic text-surveillance/70 dark:text-cream/70">{s.dont}</p>
               </div>
               <div class="border-l-2 border-rust pl-4">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-rust block mb-1">Do</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#a7422f] dark:text-[#ea917b] block mb-1">Do</span>
                 <p class="font-body">{s.do}</p>
               </div>
             </div>
-            <p class="font-body text-sm text-surveillance/60 dark:text-cream/60 mt-4">{s.why}</p>
+            <p class="font-body text-sm text-surveillance/70 dark:text-cream/70 mt-4">{s.why}</p>
           </div>
         ))
       }
@@ -146,10 +146,10 @@ const scripts = [
     </p>
 
     <div class="not-prose mt-12 flex flex-wrap gap-4">
-      <a href={url('casualties')} class="font-mono text-sm text-surveillance/60 dark:text-cream/60 hover:text-rust flex items-center gap-2">
+      <a href={url('casualties')} class="font-mono text-sm text-surveillance/70 dark:text-cream/70 hover:text-[#a7422f] dark:hover:text-[#ea917b] flex items-center gap-2">
         <span class="material-symbols-outlined" aria-hidden="true">psychology</span> Revisit the archetypes
       </a>
-      <a href={url('diagnostic')} class="font-mono text-sm text-rust font-bold hover:text-surveillance dark:hover:text-cream flex items-center gap-2">
+      <a href={url('diagnostic')} class="font-mono text-sm text-[#a7422f] dark:text-[#ea917b] font-bold hover:text-surveillance dark:hover:text-cream flex items-center gap-2">
         Find your archetype <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
       </a>
     </div>
